@@ -7,6 +7,8 @@ RUN npm ci --omit=dev
 
 COPY src ./src
 
+ARG GIT_SHA=local
+ENV GIT_SHA=$GIT_SHA
 ENV PORT=3000
 EXPOSE 3000
 

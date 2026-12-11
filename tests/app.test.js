@@ -14,3 +14,18 @@ describe('Aplicacion Hola Mundo', () => {
     expect(res.body).toEqual({ status: 'ok' });
   });
 });
+
+describe('Pagina principal', () => {
+  const original = process.env.GIT_SHA;
+  afterEach(() => {
+    if (original === undefined) delete process.env.GIT_SHA;
+    else process.env.GIT_SHA = original;
+  });
+
+  test('muestra el commit desplegado (7 caracteres)', async () => {
+    process.env.GIT_SHA = 'abcdef1234567890';
+    const res = await request(app).get('/');
+    expect(res.text).toContain('abcdef1');
+    expect(res.text).not.toContain('abcdef12');
+  });
+});
